@@ -32,11 +32,9 @@
           <h1>Blink</h1>
 
           <p class="project-intro">
-            Blink is a horror game inspired by the Weeping Angels from
-            <em>Doctor Who</em>. The player must navigate a maze and escape while
-            avoiding a monster that only moves when it is outside the player's
-            field of view.
+            I built this solo Unity horror game around a monster that moves only when the player looks away. I used C# and raycasting to make it react to the player’s line of sight.
           </p>
+          <p><a href="#project-detail-1">Enemy AI</a> · <a href="#project-detail-2">Line of Sight System</a></p>
 
           <div class="project-meta">
             <div>
@@ -111,7 +109,7 @@
           </div>
 
           <div class="project-section">
-            <h2>Enemy AI</h2>
+            <h2 id="project-detail-1">Enemy AI</h2>
 
             <p>
               The enemy uses raycasting to detect the player. Once the monster
@@ -120,7 +118,7 @@
             </p>
 
             <div class="project-gallery">
-              <img
+              <img loading="lazy"
                 src="/img/BlinkScreenshots/Raycast+find+player.png"
                 alt="Enemy using raycasts to detect the player"
               />
@@ -128,7 +126,7 @@
           </div>
 
           <div class="project-section">
-            <h2>Line of Sight System</h2>
+            <h2 id="project-detail-2">Line of Sight System</h2>
 
             <p>
               Multiple raycasts determine whether the player can see any part
@@ -139,7 +137,7 @@
             </p>
 
             <div class="project-gallery">
-              <img
+              <img loading="lazy"
                 src="/img/BlinkScreenshots/raycast+can+see+monster.png"
                 alt="Raycast system preventing enemy movement"
               />

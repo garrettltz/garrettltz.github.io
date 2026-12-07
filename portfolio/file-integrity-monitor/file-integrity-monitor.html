@@ -38,10 +38,9 @@
           <h1>File Integrity Monitor</h1>
 
           <p class="project-intro">
-            Built a Python-based file integrity monitoring tool that uses
-            SHA-256 hashing to create a trusted baseline and detect files
-            that have been added, deleted, or modified.
+            I built a Python tool that compares a directory against a SHA-256 baseline. In testing, it flagged an added, deleted, and modified file, then reported zero changes on an unchanged directory.
           </p>
+          <p><a href="#project-detail-1">Detecting File Changes</a> · <a href="#project-detail-2">Clean Integrity Check</a></p>
         </div>
       </section>
 
@@ -101,7 +100,7 @@
           </p>
 
           <!-- Screenshot 03: Python Hashing Code -->
-          <img
+          <img loading="lazy"
             class="project-image"
             src="../../img/file-integrity-monitor-shots/file-integrity-monitor-screenshots/03-python-hashing-code.png"
             alt="Python code showing SHA-256 hashing file scanning and baseline creation"
@@ -149,7 +148,7 @@
         <div class="project-page-container">
           <p class="eyebrow">Detection</p>
 
-          <h2>Detecting File Changes</h2>
+          <h2 id="project-detail-1">Detecting File Changes</h2>
 
           <p>
             I tested the monitor by simulating three different types of file
@@ -174,7 +173,7 @@
           </p>
 
           <!-- Screenshot 01: Integrity Detection Report -->
-          <img
+          <img loading="lazy"
             class="project-image"
             src="../../img/file-integrity-monitor-shots/file-integrity-monitor-screenshots/01-integrity-detection-report.png"
             alt="File Integrity Monitor detecting added deleted and modified files"
@@ -207,7 +206,7 @@
         <div class="project-page-container">
           <p class="eyebrow">Verification</p>
 
-          <h2>Clean Integrity Check</h2>
+          <h2 id="project-detail-2">Clean Integrity Check</h2>
 
           <p>
             After testing the change-detection logic, I restored the monitored
@@ -220,7 +219,7 @@
           </p>
 
           <!-- Screenshot 02: Clean Integrity Check -->
-          <img
+          <img loading="lazy"
             class="project-image"
             src="../../img/file-integrity-monitor-shots/file-integrity-monitor-screenshots/02-clean-integrity-check.png"
             alt="File Integrity Monitor showing no changes detected"
