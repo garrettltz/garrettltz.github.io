@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ada is Garrett Lantz’s in-development Windows voice assistant with local language model inference." />
+    <title>Ada | Garrett Lantz</title>
+    <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
+    <link rel="stylesheet" href="../../case-study.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
+        <div class="nav-links">
+          <a href="../../index.html#journey">Journey</a>
+          <a href="../../index.html#projects">Work</a>
+          <a href="../../about.html">About</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="project-hero case-opening">
+        <div class="project-page-container case-opening-layout">
+          <div class="case-opening-copy">
+            <p class="eyebrow">Personal project / In development</p>
+            <h1>Ada</h1>
+            <p class="project-intro">I’m building a Windows voice assistant that runs a language model on my PC. Ada uses a small cat avatar as its desktop interface.</p>
+            <div class="hero-buttons">
+              <a class="button primary-button" href="#prototype">Explore the prototype</a>
+            </div>
+          </div>
+          <div class="ada-flow">
+            <h2>How a voice turn works</h2>
+            <ol>
+              <li>Whisper transcribes microphone input.</li>
+              <li>A local Qwen model generates a reply.</li>
+              <li>Text-to-speech reads the reply aloud.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="prototype">
+        <div class="project-page-container">
+          <h2>What the prototype does</h2>
+          <p>I connected microphone input, local speech recognition, model inference, and spoken replies in Python. Ada can take a spoken prompt and answer aloud. I also built a resizable cat interface and experimented with animating its mouth during replies.</p>
+          <h2>Why I kept inference local</h2>
+          <p>I wanted prompts to reach a model running on my own PC. I tested an 8B model, hit a memory limit, and returned to a 4B model to keep the prototype usable on my hardware.</p>
+          <h2>What I’m working on next</h2>
+          <p>I’m working on continuous listening, interruptions during replies, and recovery when the voice pipeline stalls. My design goal for persistent memory is to save information only with explicit approval.</p>
+          <div class="hero-buttons">
+            <a class="button secondary-button" href="../../index.html#projects">Back to projects</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+  </body>
+</html>

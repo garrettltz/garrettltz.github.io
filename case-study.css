@@ -1,0 +1,52 @@
+/* Opening frames for featured project write-ups. */
+
+.case-opening {
+  background: radial-gradient(ellipse at 85% 10%, #829eab24, transparent 64%);
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.case-opening-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.case-opening-copy h1 {
+  font-size: clamp(2.4rem, 5.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.case-opening-frame img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.project-page-container .case-opening-frame figcaption {
+  margin: 0.7rem 0 0;
+  text-align: left;
+  font: 0.8rem/1.5 ui-monospace, Consolas, monospace;
+}
+
+.ada-flow {
+  padding: clamp(1rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.ada-flow li + li {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 760px) {
+  .case-opening-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-opening .project-page-container {
+    width: 100%;
+  }
+}

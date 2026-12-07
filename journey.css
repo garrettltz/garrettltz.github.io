@@ -136,3 +136,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.project-in-development a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 480px) {
+  .portfolio-hero {
+    min-height: auto;
+    padding-top: 11rem;
+  }
+
+  .hero-scene {
+    height: 22rem;
+  }
+
+  .scene-credit {
+    right: 14px;
+  }
+
+  .story-section .project-grid {
+    gap: 1.25rem;
+  }
+}
