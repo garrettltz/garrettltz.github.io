@@ -8,6 +8,7 @@
     <meta name="description" content="Garrett Lantz’s professional journey from computer science and game design to hands-on cybersecurity." />
 
     <link rel="stylesheet" href="app.css?v=obsidian-2" />
+    <link rel="stylesheet" href="journey.css" />
   </head>
 
   <body>
@@ -26,6 +27,9 @@
 
     <main>
       <section class="hero portfolio-hero" aria-labelledby="home-title">
+        <div class="hero-scene" aria-hidden="true">
+          <img src="img/WeWhoLingerWheel/BackgroundImage9.jpg" alt="" fetchpriority="high" />
+        </div>
         <div class="hero-content">
           <p class="eyebrow">Developer / Cybersecurity student</p>
           <h1 id="home-title">Garrett<br />Lantz<span>.</span></h1>
@@ -35,6 +39,9 @@
             <a class="button secondary-button" href="Resume.pdf" download>Download résumé</a>
           </div>
         </div>
+        <a class="scene-credit" href="portfolio/wewholinger/wewholinger.html">
+          We Who Linger · Unity capstone
+        </a>
       </section>
 
       <section class="section story-section" id="journey">
@@ -42,32 +49,46 @@
           <p class="eyebrow">The journey</p>
           <h2>Always evolving.</h2>
         </div>
-        <ol class="journey-timeline">
-          <li>
-            <p class="eyebrow">The foundation</p>
-            <h3>Computer science</h3>
-            <p>My associate degree in computer science from College of DuPage gave me a foundation in programming and problem-solving.</p>
+        <ol class="journey-timeline journey-chapters">
+          <li class="journey-chapter">
+            <div class="chapter-copy">
+              <p class="eyebrow">The foundation</p>
+              <h3>Learning to build</h3>
+              <p>My associate degree in computer science from College of DuPage gave me a foundation in programming and problem-solving.</p>
+            </div>
           </li>
-          <li>
-            <p class="eyebrow">The creative years</p>
-            <h3>Game design</h3>
-            <p>I earned a bachelor’s degree in game design and worked on games as a designer and developer. Debugging taught me to reproduce a problem, test one change at a time, and explain what I found.</p>
-            <a href="#archive">Explore the game and VFX archive</a>
+          <li class="journey-chapter chapter-with-image">
+            <div class="chapter-copy">
+              <p class="eyebrow">The creative years</p>
+              <h3>Building worlds</h3>
+              <p>I earned a bachelor’s degree in game design and worked as a designer and developer. As World Lead and Level Designer on <em>We Who Linger</em>, I helped shape the environments players explored.</p>
+              <p>Debugging games taught me to reproduce a problem, test one change at a time, and explain what I found.</p>
+              <a href="#archive">Explore the game and VFX archive</a>
+            </div>
+            <figure class="chapter-frame">
+              <img src="img/WWL_wallpaper-01.png" alt="Illustrated desert landscape and guardian character from We Who Linger" loading="lazy" />
+              <figcaption><a href="portfolio/wewholinger/wewholinger.html">We Who Linger · World and level design</a></figcaption>
+            </figure>
           </li>
-          <li>
-            <p class="eyebrow">The transition</p>
-            <h3>Cybersecurity</h3>
-            <p>I completed the Google Cybersecurity Professional Certificate and am pursuing a B.S. in Cybersecurity at Kennesaw State University.</p>
+          <li class="journey-chapter chapter-with-image">
+            <div class="chapter-copy">
+              <p class="eyebrow">The transition</p>
+              <h3>Securing systems</h3>
+              <p>I brought that same testing process to cybersecurity. I completed the Google Cybersecurity Professional Certificate and am pursuing a B.S. in Cybersecurity at Kennesaw State University.</p>
+              <p>In my home lab, I used an Ubuntu virtual machine to test firewall rules, SSH authentication, and Linux permissions.</p>
+              <a href="portfolio/home-cyber-lab/home-cyber-lab.html">See what I tested in the lab</a>
+            </div>
+            <figure class="chapter-frame">
+              <img src="img/home-cyber-lab-shots/home-cyber-lab-screenshots/01-lab-environment.png" alt="Ubuntu desktop running inside the virtual machine used for the home cybersecurity lab" loading="lazy" />
+              <figcaption>Home Cybersecurity Lab · Ubuntu in VMware</figcaption>
+            </figure>
           </li>
-          <li>
-            <p class="eyebrow">The present</p>
-            <h3>Putting it into practice</h3>
-            <p>I build Linux labs and Python tools to practice system hardening, access control, and troubleshooting. I’m also developing Ada, a private AI assistant that runs locally.</p>
-          </li>
-          <li>
-            <p class="eyebrow">The future</p>
-            <h3>Defensive security</h3>
-            <p>I want to work in defensive security and deepen my experience investigating unusual activity through logs and network traffic.</p>
+          <li class="journey-chapter">
+            <div class="chapter-copy">
+              <p class="eyebrow">What’s next</p>
+              <h3>Investigating unusual activity</h3>
+              <p>I’m building Linux labs and Python tools, and developing Ada, a private AI assistant that runs locally. In defensive security, I want to deepen my experience investigating unusual activity through logs and network traffic.</p>
+            </div>
           </li>
         </ol>
       </section>
