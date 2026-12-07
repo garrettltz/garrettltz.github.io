@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Web Stack with XAMPP | Garrett Lantz</title>
+    <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Work</a>
+          <a href="../../index.html#coursework">Coursework</a>
+          <a href="../../about.html">About</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="project-hero">
+        <div class="project-page-container">
+          <p class="eyebrow">CYBR 4423 / Linux Lab 11</p>
+          <h1>Local Web Stack with XAMPP</h1>
+          <p class="project-intro">I set up a bundled web stack in a Linux virtual machine, then verified that it could serve a custom page and that phpMyAdmin could connect to the local database.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="project-page-container project-section">
+          <h2>Setting up the stack</h2>
+          <p>I installed XAMPP in the VM. I used the XAMPP control panel and a local browser to check Apache, then opened phpMyAdmin to check the database service.</p>
+          <h2>Checking each layer</h2>
+          <p>The XAMPP welcome page loaded at localhost, confirming that Apache could serve a page. phpMyAdmin showed a connection to the local database server. I also placed my own HTML page in a test directory under the document root and opened it through localhost.</p>
+          <h2>What I learned</h2>
+          <p>I could verify each service separately. The welcome page checked the web server, phpMyAdmin checked the database connection, and my custom page checked that Apache served files from the document root.</p>
+          <div class="hero-buttons">
+            <a class="button secondary-button" href="../../index.html#coursework">Back to coursework</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+  </body>
+</html>

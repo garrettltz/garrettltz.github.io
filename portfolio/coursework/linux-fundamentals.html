@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux Fundamentals and Administration | Garrett Lantz</title>
+    <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Work</a>
+          <a href="../../index.html#coursework">Coursework</a>
+          <a href="../../about.html">About</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="project-hero">
+        <div class="project-page-container">
+          <p class="eyebrow">CYBR 4423 / Linux Labs 1–5</p>
+          <h1>Linux Fundamentals and Administration</h1>
+          <p class="project-intro">I set up an Ubuntu virtual machine, practiced Bash and filesystem operations, and tested how Linux handles accounts, groups, and directory permissions.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="project-page-container project-section">
+          <h2>Lab 1 · Ubuntu and VirtualBox</h2>
+          <p>I set up an Ubuntu desktop VM for the course labs and used both the GNOME desktop and the terminal to navigate and inspect files. I created a text file and checked its contents in the terminal.</p>
+
+          <h2>Lab 2 · Files, inodes, and links</h2>
+          <p>I used listing options to inspect permissions, ownership, and inode numbers. I compared hard links and symbolic links by editing a file through a link and then renaming the original path. The other hard link kept working, while a symbolic link pointing to the old path broke.</p>
+
+          <h2>Lab 3 · Bash quoting and redirection</h2>
+          <p>I practiced appending text without overwriting an existing file and compared how Bash passed quoted and unquoted variables to a command. In my example, double quotes preserved the line breaks and passed the value as one argument. The unquoted expansion split it into multiple arguments.</p>
+
+          <h2>Lab 4 · Bash scripting</h2>
+          <p>I wrote small scripts that read input, performed arithmetic, tested whether a number was even or odd, and counted to a supplied number. I also used loops to automate creating files and setting up a directory structure.</p>
+
+          <h2>Lab 5 · Users, groups, and directory permissions</h2>
+          <p>I created local test accounts and groups, checked memberships, and verified that a new user received starter files from <code>/etc/skel</code>. I wrote small scripts to look up users and groups.</p>
+          <p>In one permissions test, I could list a filename inside a read-only directory, but opening that path returned a permission error. The directory lacked execute permission, which controls whether a user can traverse it to reach its contents.</p>
+          <div class="hero-buttons">
+            <a class="button secondary-button" href="../../index.html#coursework">Back to coursework</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+  </body>
+</html>

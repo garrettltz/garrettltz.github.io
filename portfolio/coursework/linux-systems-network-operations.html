@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux Systems and Network Operations | Garrett Lantz</title>
+    <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Work</a>
+          <a href="../../index.html#coursework">Coursework</a>
+          <a href="../../about.html">About</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="project-hero">
+        <div class="project-page-container">
+          <p class="eyebrow">CYBR 4423 / Linux Labs 6–10</p>
+          <h1>Linux Systems and Network Operations</h1>
+          <p class="project-intro">I used an Ubuntu VM to inspect processes, manage packages and virtual disks, and check network configuration and firewall rules.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="project-page-container project-section">
+          <h2>Lab 6 · Processes and job control</h2>
+          <p>I compared the live process list in <code>top</code> with GNOME System Monitor. I traced Bash back to its parent process with <code>pstree</code> and used shell job control to inspect foreground and background tasks. When I ended the terminal process, I had to sign back in and reopen the terminal.</p>
+
+          <h2>Lab 7 · Packages, builds, and archives</h2>
+          <p>I queried installed packages with <code>dpkg-query</code> and filtered the list of installed Firefox files. I searched the APT repositories, built GNU Hello from source, and checked that the installed program ran. I also compared compressed and uncompressed archives, listed their contents, and extracted files to a separate directory.</p>
+
+          <h2>Lab 8 · Virtual disks and persistent mounts</h2>
+          <p>I worked on a secondary virtual disk, examined its partitions and disk usage, and practiced formatting and mounting partitions. After adding a mount entry to <code>/etc/fstab</code>, I rebooted and confirmed that the new storage was still available.</p>
+
+          <h2>Lab 9 · Network configuration and service ports</h2>
+          <p>I compared Ubuntu’s graphical network settings with command-line tools such as <code>nmcli</code> and <code>ip</code>. I used <code>/etc/services</code> to look up conventional port and protocol assignments for services including HTTP, SSH, and HTTPS.</p>
+
+          <h2>Lab 10 · Firewall configuration with UFW</h2>
+          <p>I configured default inbound and outbound policies in Ubuntu’s firewall and added service-specific exceptions. I reviewed the resulting rules and checked the firewall’s logging status in the lab VM.</p>
+          <div class="hero-buttons">
+            <a class="button secondary-button" href="../../index.html#coursework">Back to coursework</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+  </body>
+</html>

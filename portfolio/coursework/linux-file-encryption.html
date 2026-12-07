@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linux File Encryption with GnuPG | Garrett Lantz</title>
+    <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="../../index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
+        <div class="nav-links">
+          <a href="../../index.html#projects">Work</a>
+          <a href="../../index.html#coursework">Coursework</a>
+          <a href="../../about.html">About</a>
+          <a href="../../contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="project-hero">
+        <div class="project-page-container">
+          <p class="eyebrow">CYBR 4423 / Linux Lab 12</p>
+          <h1>Linux File Encryption with GnuPG</h1>
+          <p class="project-intro">I generated a GPG key pair, encrypted a text file with the public key, and checked what Linux displayed when I opened the encrypted output directly.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="project-page-container project-section">
+          <h2>Creating an encrypted copy</h2>
+          <p>I verified GnuPG was available, created a plaintext file, and generated a key pair for the exercise. GPG wrote the encrypted result to a separate file ending in <code>.gpg</code>.</p>
+          <h2>Inspecting the ciphertext</h2>
+          <p>When I tried to display the encrypted file with <code>cat</code>, the terminal showed unreadable characters instead of the original text. The command was displaying encrypted bytes as text.</p>
+          <h2>What I learned</h2>
+          <p>The public key is used to encrypt a file for a recipient. Recovering the plaintext requires the corresponding private key. The exercise illustrated the difference between opening a file and decrypting its contents.</p>
+          <div class="hero-buttons">
+            <a class="button secondary-button" href="../../index.html#coursework">Back to coursework</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+  </body>
+</html>
