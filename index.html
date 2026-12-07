@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Garrett Lantz | Cybersecurity Portfolio</title>
+    <title>Garrett Lantz | Cybersecurity and Development</title>
+    <meta name="description" content="Garrett Lantz’s professional journey from computer science and game design to hands-on cybersecurity." />
 
     <link rel="stylesheet" href="app.css" />
   </head>
@@ -12,12 +13,11 @@
   <body>
     <header class="site-header">
       <nav class="navbar" aria-label="Main navigation">
-        <a class="logo" href="index.html">Garrett Lantz</a>
+        <a class="logo" href="index.html" aria-label="Garrett Lantz home">GL<span>.</span></a>
 
         <div class="nav-links">
-          <a class="active" href="index.html">Home</a>
-          <a href="#projects">Projects</a>
-          <a href="resume.html">Resume</a>
+          <a href="#journey">Journey</a>
+          <a href="#projects">Work</a>
           <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
         </div>
@@ -25,55 +25,62 @@
     </header>
 
     <main>
-      <!-- =====================================================
-           Hero Section
-      ====================================================== -->
-      <section class="hero">
+      <section class="hero portfolio-hero" aria-labelledby="home-title">
         <div class="hero-content">
-          <p class="eyebrow">Cybersecurity Student</p>
-
-          <h1>Building practical skills in cybersecurity and IT.</h1>
-
-          <p class="hero-text">
-            I am pursuing a Bachelor of Science in Cybersecurity at Kennesaw
-            State University. My interests include network security, Linux,
-            technical troubleshooting, and hands-on security labs.
-          </p>
-
+          <p class="eyebrow">Developer / Cybersecurity student</p>
+          <h1 id="home-title">Garrett<br />Lantz<span>.</span></h1>
+          <p class="hero-statement">From creating virtual worlds<br class="hero-break" /> to securing digital ones.</p>
           <div class="hero-buttons">
-            <a class="button primary-button" href="#projects">
-              View Projects
-            </a>
-
-            <a class="button secondary-button" href="resume.html">
-              View Resume
-            </a>
+            <a class="button primary-button" href="#journey">Explore my journey <span aria-hidden="true">↗</span></a>
+            <a class="button secondary-button" href="Resume.pdf" download>Download résumé</a>
           </div>
         </div>
       </section>
 
-      <!-- =====================================================
-           Projects Section
-      ====================================================== -->
-      <section class="section" id="projects">
+      <section class="section story-section" id="journey">
         <div class="section-heading">
-          <p class="eyebrow">Portfolio</p>
-
-          <h2>Featured Projects</h2>
-
-          <p>
-            A collection of cybersecurity, technical, AI-assisted development,
-            game development, visual effects, and collaborative projects.
-          </p>
+          <p class="eyebrow">The journey</p>
+          <h2>Always evolving.</h2>
         </div>
+        <ol class="journey-timeline">
+          <li>
+            <p class="eyebrow">The foundation</p>
+            <h3>Computer science</h3>
+            <p>My associate degree in computer science from College of DuPage gave me a foundation in programming and problem-solving.</p>
+          </li>
+          <li>
+            <p class="eyebrow">The creative years</p>
+            <h3>Game design</h3>
+            <p>I earned a bachelor’s degree in game design and worked on games as a designer and developer. Debugging taught me to reproduce a problem, test one change at a time, and explain what I found.</p>
+            <a href="#archive">Explore the game and VFX archive <span aria-hidden="true">↗</span></a>
+          </li>
+          <li>
+            <p class="eyebrow">The transition</p>
+            <h3>Cybersecurity</h3>
+            <p>I completed the Google Cybersecurity Professional Certificate and am pursuing a B.S. in Cybersecurity at Kennesaw State University.</p>
+          </li>
+          <li>
+            <p class="eyebrow">The present</p>
+            <h3>Putting it into practice</h3>
+            <p>I build Linux labs and Python tools to practice system hardening, access control, and troubleshooting. I’m also developing Ada, a private AI assistant that runs locally.</p>
+          </li>
+          <li>
+            <p class="eyebrow">The future</p>
+            <h3>Defensive security</h3>
+            <p>I want to work in defensive security and deepen my experience investigating unusual activity through logs and network traffic.</p>
+          </li>
+        </ol>
+      </section>
 
+      <section class="section story-section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow">Selected work</p>
+          <h2>Building what’s next.</h2>
+          <p>Hands-on security labs and tools I’ve built to solve practical problems.</p>
+        </div>
         <div class="project-grid">
-
-          <!-- =====================================================
-               Home Cybersecurity Lab
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/home-cyber-lab-thumbnail.png"
               alt="Home Cybersecurity Lab project"
             />
@@ -87,17 +94,13 @@
                 security monitoring.
               </p>
 
-              <a href="portfolio/home-cyber-lab/home-cyber-lab.html">
-                View Project
+              <a aria-label="View project: Home Cybersecurity Lab" href="portfolio/home-cyber-lab/home-cyber-lab.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Linux Administration Lab
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/linux-administration-thumbnail.png"
               alt="Linux Administration Lab project"
             />
@@ -111,17 +114,13 @@
                 monitoring, backups, cron automation, and Bash scripting.
               </p>
 
-              <a href="portfolio/linux-administration/linux-administration.html">
-                View Project
+              <a aria-label="View project: Linux Administration Lab" href="portfolio/linux-administration/linux-administration.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               File Integrity Monitor
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/file-integrity-monitor-thumbnail.png"
               alt="File Integrity Monitor cybersecurity project"
             />
@@ -135,17 +134,48 @@
                 modified files.
               </p>
 
-              <a href="portfolio/file-integrity-monitor/file-integrity-monitor.html">
-                View Project
+              <a aria-label="View project: File Integrity Monitor" href="portfolio/file-integrity-monitor/file-integrity-monitor.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Clue Cutter
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
+              src="img/daily-digest-shots/DailyDigestThumbnail.png"
+              alt="Daily Digest and School Checklist project"
+            />
+
+            <div class="project-card-content">
+              <h3>Daily Digest &amp; School Checklist</h3>
+
+              <p>
+                AI-assisted student productivity system combining an automated
+                8 AM school digest with a two-week academic lookahead and an
+                interactive, privacy-conscious school checklist.
+              </p>
+
+              <a aria-label="View project: Daily Digest &amp; School Checklist" href="portfolio/daily-digest/daily-digest.html">
+                View project <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <aside class="project-in-development" aria-labelledby="ada-title">
+          <p class="eyebrow">In development</p>
+          <h3 id="ada-title">Project Ada</h3>
+          <p>A private local AI assistant I’m building to explore hands-free interaction and on-device automation.</p>
+        </aside>
+      </section>
+
+      <section class="section story-section" id="archive">
+        <div class="section-heading">
+          <p class="eyebrow">The archive</p>
+          <h2>Games &amp; visual effects.</h2>
+          <p>Game jams, independent work, collaborative games, and commercial post-production.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <img loading="lazy"
               src="img/ClueCutterThumbnail.png"
               alt="Clue Cutter multiplayer browser game project"
             />
@@ -160,41 +190,13 @@
                 visual style.
               </p>
 
-              <a href="portfolio/clue-cutter/clue-cutter.html">
-                View Project
+              <a aria-label="View project: Clue Cutter" href="portfolio/clue-cutter/clue-cutter.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Daily Digest & School Checklist
-          ====================================================== -->
           <article class="project-card">
-            <img
-              src="img/daily-digest-shots/DailyDigestThumbnail.png"
-              alt="Daily Digest and School Checklist project"
-            />
-
-            <div class="project-card-content">
-              <h3>Daily Digest &amp; School Checklist</h3>
-
-              <p>
-                AI-assisted student productivity system combining an automated
-                8 AM school digest with a two-week academic lookahead and an
-                interactive, privacy-conscious school checklist.
-              </p>
-
-              <a href="portfolio/daily-digest/daily-digest.html">
-                View Project
-              </a>
-            </div>
-          </article>
-
-          <!-- =====================================================
-               Fruit 66
-          ====================================================== -->
-          <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/Fruit66.png"
               alt="Fruit 66 game project"
             />
@@ -207,17 +209,13 @@
                 development deadline.
               </p>
 
-              <a href="portfolio/Fruit66/fruit66.html">
-                View Project
+              <a aria-label="View project: Fruit 66" href="portfolio/Fruit66/fruit66.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Root 66
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/root66_icon.png"
               alt="Root 66 game project"
             />
@@ -230,17 +228,13 @@
                 development, testing, and iteration.
               </p>
 
-              <a href="portfolio/Root%2066/root66.html">
-                View Project
+              <a aria-label="View project: Root 66" href="portfolio/Root%2066/root66.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Blink
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/Blink+Pic.png"
               alt="Blink horror game project"
             />
@@ -253,17 +247,13 @@
                 line-of-sight gameplay mechanics.
               </p>
 
-              <a href="portfolio/blink/blink.html">
-                View Project
+              <a aria-label="View project: Blink" href="portfolio/blink/blink.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               We Who Linger
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/WWL_wallpaper-01.png"
               alt="We Who Linger game project"
             />
@@ -276,17 +266,13 @@
                 team.
               </p>
 
-              <a href="portfolio/wewholinger/wewholinger.html">
-                View Project
+              <a aria-label="View project: We Who Linger" href="portfolio/wewholinger/wewholinger.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Housing Crisis 2
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/hc2.png"
               alt="Housing Crisis 2 game project"
             />
@@ -299,17 +285,13 @@
                 concept design, and testing.
               </p>
 
-              <a href="portfolio/housingcrisis2/housingcrisis2.html">
-                View Project
+              <a aria-label="View project: Housing Crisis 2" href="portfolio/housingcrisis2/housingcrisis2.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Permafrost
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/Permafrost.png"
               alt="Permafrost virtual reality project"
             />
@@ -322,17 +304,13 @@
                 player movement, and gameplay flow.
               </p>
 
-              <a href="portfolio/permafrost/permafrost.html">
-                View Project
+              <a aria-label="View project: Permafrost" href="portfolio/permafrost/permafrost.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Sight
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/Sight.png"
               alt="Sight game project"
             />
@@ -345,17 +323,13 @@
                 navigation and environmental audio cues.
               </p>
 
-              <a href="portfolio/sight/sight.html">
-                View Project
+              <a aria-label="View project: Sight" href="portfolio/sight/sight.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
-
-          <!-- =====================================================
-               Claire's Frozen 2 Campaign
-          ====================================================== -->
           <article class="project-card">
-            <img
+            <img loading="lazy"
               src="img/claires.png"
               alt="Claire's Frozen 2 visual effects project"
             />
@@ -368,12 +342,23 @@
                 compositing, and simulation development.
               </p>
 
-              <a href="portfolio/claires/claires.html">
-                View Project
+              <a aria-label="View project: Claire's Frozen 2 Campaign" href="portfolio/claires/claires.html">
+                View project <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
+        </div>
+      </section>
 
+      <section class="section story-section" id="get-in-touch">
+        <div class="section-heading">
+          <p class="eyebrow">Get in touch</p>
+          <h2>Let’s connect.</h2>
+          <p>I’m open to cybersecurity internships and professional opportunities.</p>
+          <div class="hero-buttons">
+            <a class="button primary-button" href="contact.html">Contact me</a>
+            <a class="button secondary-button" href="resume.html">View résumé</a>
+          </div>
         </div>
       </section>
     </main>

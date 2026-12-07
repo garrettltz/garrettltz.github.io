@@ -8,17 +8,17 @@
 ========================================================== */
 
 :root {
-  --background: #0f172a;
-  --surface: #1e293b;
-  --surface-light: #334155;
+  --background: #101010;
+  --surface: #242424;
+  --surface-light: #303030;
 
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
+  --primary: #829eab;
+  --primary-hover: #a6bac3;
 
-  --text: #f8fafc;
-  --text-muted: #cbd5e1;
+  --text: #f2f0eb;
+  --text-muted: #c4c1bb;
 
-  --border: #475569;
+  --border: #494949;
 
   --max-width: 1200px;
 }
@@ -42,13 +42,13 @@ body {
   overflow-x: hidden;
   background: var(--background);
   color: var(--text);
-  font-family: Inter, Arial, Helvetica, sans-serif;
+  font-family: system-ui, Arial, sans-serif;
   line-height: 1.6;
 }
 
 ::selection {
   background: var(--primary);
-  color: white;
+  color: var(--background);
 }
 
 img {
@@ -78,7 +78,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(16, 16, 16, 0.95);
   border-bottom: 1px solid var(--border);
   backdrop-filter: blur(10px);
 }
@@ -206,7 +206,7 @@ a {
 
 .primary-button {
   background: var(--primary);
-  color: white;
+  color: var(--background);
 }
 
 .primary-button:hover {
@@ -220,6 +220,7 @@ a {
 
 .secondary-button:hover {
   background: var(--primary);
+  color: var(--background);
 }
 
 .project-action {
@@ -823,4 +824,182 @@ Home Cybersecurity Lab Screenshots
   border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Portfolio typography and journey */
+
+:root {
+  color-scheme: dark;
+  scroll-padding-top: 8rem;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.logo {
+  letter-spacing: -0.07em;
+}
+
+.logo span,
+.portfolio-hero h1 span {
+  color: var(--primary);
+}
+
+.eyebrow,
+.meta-label {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+.portfolio-hero {
+  min-height: min(760px, 85svh);
+  background: radial-gradient(ellipse at 85% 85%, #829eab19, transparent 55%);
+}
+
+.portfolio-hero h1 {
+  max-width: none;
+  margin: 0 0 1.75rem;
+  font-size: clamp(4.25rem, 14vw, 12rem);
+  font-weight: 800;
+  line-height: 0.81;
+  letter-spacing: -0.09em;
+  text-transform: uppercase;
+}
+
+.portfolio-hero .eyebrow {
+  margin-bottom: 2rem;
+}
+
+.hero-statement {
+  max-width: 32ch;
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.button {
+  gap: 0.6em;
+}
+
+.story-section {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  border-top: 1px solid var(--border);
+}
+
+.story-section .section-heading {
+  text-align: left;
+}
+
+.story-section h2 {
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.journey-timeline {
+  max-width: 52rem;
+  margin-left: 0.35rem;
+  border-left: 1px solid var(--border);
+  list-style: none;
+}
+
+.journey-timeline li {
+  position: relative;
+  padding: 0 0 2.5rem 2rem;
+}
+
+.journey-timeline li:last-child {
+  padding-bottom: 0;
+}
+
+.journey-timeline li::before {
+  position: absolute;
+  top: 0.4rem;
+  left: -0.35rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--primary);
+  content: "";
+}
+
+.journey-timeline .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.journey-timeline h3,
+.project-in-development h3 {
+  margin-bottom: 0.4rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.journey-timeline p:not(.eyebrow),
+.project-in-development p:not(.eyebrow) {
+  color: var(--text-muted);
+}
+
+.journey-timeline a {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-card {
+  border-radius: 6px;
+}
+
+.project-card img {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.project-in-development {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.project-page-container figcaption {
+  max-width: 65ch;
+  margin: 0 auto 1.5rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.project-page-container figure .project-image {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 480px) {
+  .portfolio-hero {
+    min-height: auto;
+    padding-block: 4rem;
+  }
+
+  .portfolio-hero h1 {
+    font-size: clamp(3rem, 14vw, 4.25rem);
+  }
+
+  .hero-break {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
