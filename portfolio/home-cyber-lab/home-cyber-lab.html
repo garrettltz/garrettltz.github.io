@@ -6,6 +6,7 @@
 
     <title>Home Cybersecurity Lab | Garrett Lantz</title>
 
+    <meta name="description" content="See how Garrett Lantz hardened SSH, tested Linux access controls, and built a Bash security audit in an Ubuntu home lab." />
     <link rel="stylesheet" href="../../app.css" />
   </head>
 
@@ -28,407 +29,157 @@
     </header>
 
     <main>
-      <!-- =====================================================
-           PROJECT HERO
-      ====================================================== -->
       <section class="project-hero">
         <div class="project-page-container">
           <p class="eyebrow">Cybersecurity Project</p>
-
           <h1>Home Cybersecurity Lab</h1>
-
           <p class="project-intro">
-            Built and secured an Ubuntu Linux virtual machine in VMware to
-            practice Linux administration, network security, access control,
-            authentication, security monitoring, and Bash scripting.
+            I secured an Ubuntu virtual machine and tested the controls from my Windows host.
+            The lab covered firewall rules, SSH authentication, Linux permissions, and log review.
           </p>
         </div>
       </section>
 
-      <!-- =====================================================
-           PROJECT OVERVIEW
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="results">
         <div class="project-page-container">
-          <p class="eyebrow">Overview</p>
-
-          <h2>Project Goals</h2>
-
-          <p>
-            The goal of this project was to build a small Linux security lab
-            where I could practice system administration and defensive
-            security skills in a controlled environment.
-          </p>
-
-          <p>
-            I configured an Ubuntu virtual machine, secured remote access,
-            implemented firewall and authentication controls, tested network
-            exposure from Windows, configured user access controls, monitored
-            security events, and created a Bash script to audit the system's
-            security configuration.
-          </p>
+          <h2>What I verified</h2>
+          <ul>
+            <li><a href="#remote-access">Remote access</a> worked with an SSH key. Password-only login was rejected.</li>
+            <li><a href="#fail2ban">A temporary Fail2Ban block</a> stopped new SSH connections until it expired.</li>
+            <li><a href="#permissions">Linux permissions</a> blocked access to a private file and let group members edit a shared file.</li>
+            <li><a href="#audit">A Bash audit</a> collected firewall, SSH, Fail2Ban, account, and port information in one report.</li>
+          </ul>
         </div>
       </section>
 
-      <!-- =====================================================
-           LAB ENVIRONMENT
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="environment">
         <div class="project-page-container">
-          <p class="eyebrow">Lab Environment</p>
-
-          <h2>Ubuntu Virtual Machine</h2>
-
-          <p>
-            I created an Ubuntu Linux virtual machine using VMware as the
-            foundation for the lab. The virtual machine provided an isolated
-            environment where I could configure services, change security
-            settings, and test defensive controls without affecting my main
-            Windows system.
-          </p>
-
-          <!-- Screenshot 01: VMware / Ubuntu Lab -->
-          <img
+          <h2>Lab setup</h2>
+          <p>I ran Ubuntu in VMware and used Windows PowerShell to check connectivity and test SSH from the host.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/01-lab-environment.png"
             alt="Ubuntu Home Cybersecurity Lab running in VMware"
           />
-
-          <h2>Technologies Used</h2>
-
-          <ul>
-            <li>VMware</li>
-            <li>Ubuntu 26.04 LTS</li>
-            <li>Windows PowerShell</li>
-            <li>OpenSSH</li>
-            <li>UFW Firewall</li>
-            <li>Fail2Ban</li>
-            <li>Nmap</li>
-            <li>Linux users and groups</li>
-            <li>Linux file permissions and ACLs</li>
-            <li>Bash scripting</li>
-          </ul>
+            <figcaption>The Ubuntu virtual machine running in VMware.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- =====================================================
-           NETWORK SECURITY
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="remote-access">
         <div class="project-page-container">
-          <p class="eyebrow">Network Security</p>
-
-          <h2>Firewall and Network Validation</h2>
-
-          <p>
-            I configured UFW with a default-deny policy for incoming traffic
-            while allowing outbound traffic. SSH on TCP port 22 was explicitly
-            permitted so the Ubuntu system could still be administered
-            remotely.
-          </p>
-
-          <p>
-            I tested connectivity between the Windows host and Ubuntu virtual
-            machine to verify that the system remained reachable while the
-            firewall was active.
-          </p>
-
-          <!-- Screenshot 02: Network / SSH Status -->
-          <img
+          <h2>Firewall and SSH</h2>
+          <p>I set UFW to deny incoming traffic by default and allow outgoing traffic. I added an exception for SSH on TCP port 22 and confirmed that the Windows host could still connect while the firewall was active.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/02-ssh-and-lab-status.png"
             alt="Network and SSH configuration in the Ubuntu security lab"
           />
-
-          <p>
-            Testing the system from Windows allowed me to validate the
-            configuration from the perspective of another machine rather than
-            relying only on information reported locally by Ubuntu.
-          </p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           SSH HARDENING
-      ====================================================== -->
-      <section class="section">
-        <div class="project-page-container">
-          <p class="eyebrow">Authentication</p>
-
-          <h2>SSH Hardening</h2>
-
-          <p>
-            I installed and configured OpenSSH Server so the Ubuntu virtual
-            machine could be administered remotely from Windows PowerShell.
-          </p>
-
-          <p>
-            I generated an ED25519 SSH key pair on Windows and configured the
-            Ubuntu system to accept the public key. After verifying that
-            key-based authentication worked, I disabled SSH password
-            authentication.
-          </p>
-
-          <!-- Screenshot 04: SSH Authentication Test -->
-          <img
+            <figcaption>Network and SSH status in the Ubuntu lab.</figcaption>
+          </figure>
+          <p>Once I verified that my ED25519 key worked, I disabled SSH password authentication. I tried a password-only connection from PowerShell and confirmed the server rejected it.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/04-ssh-authentication-test.png"
             alt="SSH public key authentication test from Windows PowerShell"
           />
-
-          <p>
-            I tested the hardened configuration by attempting to force a
-            password-only SSH connection. The server rejected the connection
-            with a public-key authentication error, confirming that password
-            authentication had been disabled.
-          </p>
+            <figcaption>The SSH test returned a public-key authentication error for the password-only connection.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- =====================================================
-           FAIL2BAN
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="fail2ban">
         <div class="project-page-container">
-          <p class="eyebrow">Threat Mitigation</p>
-
-          <h2>Fail2Ban Protection</h2>
-
-          <p>
-            I installed Fail2Ban to provide additional protection for the SSH
-            service. The SSH jail monitors authentication activity and can
-            temporarily block systems that generate repeated failed login
-            attempts.
-          </p>
-
-          <!-- Screenshot 03: Fail2Ban Status -->
-          <img
+          <h2>Temporary SSH blocking</h2>
+          <p>I configured the Fail2Ban SSH jail for five failed attempts within ten minutes and a ten-minute ban.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/03-fail2ban-status.png"
             alt="Fail2Ban SSH jail status on Ubuntu"
           />
-
-          <p>
-            The SSH jail was configured with a maximum of five failed attempts
-            within a ten-minute window and a ten-minute ban period.
-          </p>
-
-          <p>
-            I tested the protection by banning the Windows host IP address.
-            While the ban was active, new SSH connections from Windows timed
-            out. After the ban period expired, SSH access was restored.
-          </p>
-
-          <!-- Screenshot 10: Fail2Ban Ban and Unban Log -->
-          <img
+            <figcaption>Fail2Ban status for the SSH jail.</figcaption>
+          </figure>
+          <p>To test the block and recovery, I manually banned the Windows host. New SSH connections timed out during the ban and worked again after it expired. I checked the log for both events.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/10-fail2ban-ban-unban-log.png"
             alt="Fail2Ban log showing the Windows host being banned and automatically unbanned"
           />
-
-          <p>
-            The Fail2Ban log recorded both the ban and automatic unban of
-            <code>192.168.198.1</code>. This confirmed that the protection was
-            functioning and that the temporary block was removed after the
-            configured ban period.
-          </p>
+            <figcaption>The Fail2Ban log records the ban and automatic unban.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- =====================================================
-           ACCESS CONTROL
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="permissions">
         <div class="project-page-container">
-          <p class="eyebrow">Access Control</p>
-
-          <h2>Linux Users, Groups, and Permissions</h2>
-
-          <p>
-            I created a second Linux account named
-            <code>cyberlab</code> to practice managing permissions and
-            privileges between users.
-          </p>
-
-          <p>
-            The account was intentionally limited and could not use sudo. I
-            also tested whether the account could access protected files
-            belonging to another user.
-          </p>
-
-          <!-- Screenshot 05: Permission Denied Test -->
-          <img
+          <h2>Private files and group access</h2>
+          <p>I created a limited account without sudo privileges. When that account tried to read another user's protected file, Linux returned <code>Permission denied</code>.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/05-user-access-control.png"
             alt="Linux access control test showing a permission denied result"
           />
-
-          <p>
-            The unauthorized file-access attempt returned
-            <code>Permission denied</code>, demonstrating that the Linux
-            permissions prevented access as intended.
-          </p>
-
-          <h2>Shared Security Group</h2>
-
-          <p>
-            I then created a shared <code>securityteam</code> group and added
-            both users to it. Group ownership, ACLs, and the setgid permission
-            were used to create a controlled shared workspace.
-          </p>
-
-          <p>
-            The setgid permission causes new files created inside the shared
-            directory to inherit the directory's group. This allowed a file
-            created by <code>cyberlab</code> to automatically belong to
-            <code>securityteam</code> instead of the user's personal group.
-          </p>
-
-          <!-- Screenshot 11: Shared Directory / Setgid -->
-          <img
+            <figcaption>The limited account was denied access to the protected file.</figcaption>
+          </figure>
+          <p>For shared work, I used a <code>securityteam</code> group, ACLs, and setgid. A new file inherited the directory's group, and I verified that a second group member could edit it.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/11-shared-directory-permissions.png"
             alt="Linux shared directory showing securityteam group ownership and setgid permissions"
           />
-
-          <p>
-            I verified the configuration by creating a file as
-            <code>cyberlab</code> and then modifying it from the
-            <code>glantz</code> account. This confirmed that members of the
-            shared security group could collaborate while access remained
-            controlled through Linux permissions.
-          </p>
+            <figcaption>The shared directory shows its group ownership and setgid permissions.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- =====================================================
-           SECURITY MONITORING
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="audit">
         <div class="project-page-container">
-          <p class="eyebrow">Monitoring</p>
-
-          <h2>Security Logs and Auditing</h2>
-
-          <p>
-            I reviewed Ubuntu journal logs to examine SSH activity and verify
-            successful public-key authentication. I also inspected Fail2Ban
-            logs to verify security events generated during testing.
-          </p>
-
-          <p>
-            As a final step, I created a Bash security-audit script that
-            collects important security information from the system and
-            displays it in a single report.
-          </p>
-
-          <p>The script checks:</p>
-
-          <ul>
-            <li>Network configuration</li>
-            <li>UFW firewall status and rules</li>
-            <li>SSH security settings</li>
-            <li>Fail2Ban SSH jail status</li>
-            <li>User and group memberships</li>
-            <li>Listening network ports and services</li>
-          </ul>
-
-          <!-- Screenshot 08: Security Audit Part 1 -->
-          <img
+          <h2>Log review and Bash audit</h2>
+          <p>I used the Ubuntu journal to confirm successful public-key authentication and checked the Fail2Ban log for the ban and unban. I wrote a Bash script to collect network settings, UFW rules, SSH settings, Fail2Ban status, user and group memberships, and listening ports in one report.</p>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/08-security-audit-part-1.png"
             alt="Bash security audit showing network, firewall, and SSH security settings"
           />
-
-          <p>
-            The first portion of the audit verifies the system's network
-            configuration, confirms that UFW is active, and checks important
-            SSH settings such as public-key authentication and disabled
-            password authentication.
-          </p>
-
-          <!-- Screenshot 09: Security Audit Part 2 -->
-          <img
+            <figcaption>The first part of the report covers network settings, UFW, and SSH.</figcaption>
+          </figure>
+          <figure>
+            <img
             class="project-image"
+            loading="lazy"
             src="../../img/home-cyber-lab-shots/home-cyber-lab-screenshots/09-security-audit-part-2.png"
             alt="Bash security audit showing Fail2Ban, Linux groups, and listening network ports"
           />
-
-          <p>
-            The second portion verifies Fail2Ban status, user and group
-            memberships, and the services currently listening for network
-            connections. This gave me a repeatable way to review several
-            security controls from one script.
-          </p>
+            <figcaption>The second part covers Fail2Ban, user and group information, and listening ports.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <!-- =====================================================
-           SKILLS DEMONSTRATED
-      ====================================================== -->
-      <section class="section">
+      <section class="section" id="takeaway">
         <div class="project-page-container">
-          <p class="eyebrow">Skills Demonstrated</p>
-
-          <h2>What I Practiced</h2>
-
-          <ul>
-            <li>Linux system administration</li>
-            <li>Virtual machine configuration</li>
-            <li>Firewall configuration with UFW</li>
-            <li>Network reconnaissance and validation</li>
-            <li>SSH key-based authentication</li>
-            <li>SSH service hardening</li>
-            <li>Least privilege and access control</li>
-            <li>Linux users and groups</li>
-            <li>File permissions, ACLs, and setgid</li>
-            <li>Security monitoring and log analysis</li>
-            <li>Fail2Ban configuration and testing</li>
-            <li>Bash scripting</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           PROJECT TAKEAWAY
-      ====================================================== -->
-      <section class="section">
-        <div class="project-page-container">
-          <p class="eyebrow">Takeaway</p>
-
-          <h2>What I Learned</h2>
-
-          <p>
-            This project gave me hands-on experience securing and
-            administering a Linux system instead of only studying the
-            concepts individually. I was able to configure security controls,
-            test whether they worked, review the resulting logs, troubleshoot
-            permission issues, and create a script that could be used to
-            review the final configuration.
-          </p>
-
-          <p>
-            Building the lab also gave me an environment that I can continue
-            using for future cybersecurity projects and testing.
-          </p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           BACK TO PROJECTS
-      ====================================================== -->
-      <section class="section">
-        <div class="project-page-container">
-          <a class="button secondary-button" href="../../index.html#projects">
-            Back to Projects
-          </a>
+          <h2>What I learned</h2>
+          <p>Testing each control from the account or machine it affected helped me verify its behavior. The audit report gave me a repeatable way to review the lab after changing its configuration.</p>
+          <a class="button secondary-button" href="../../index.html#projects">Back to Projects</a>
         </div>
       </section>
     </main>
 
-    <!-- =====================================================
-         FOOTER
-    ====================================================== -->
     <footer class="footer">
       <p>© 2026 Garrett Lantz</p>
     </footer>
