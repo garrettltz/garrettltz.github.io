@@ -863,7 +863,7 @@ a:focus-visible {
   font-size: clamp(4.25rem, 14vw, 12rem);
   font-weight: 800;
   line-height: 0.81;
-  letter-spacing: -0.09em;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
