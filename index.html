@@ -9,6 +9,35 @@
 
     <link rel="stylesheet" href="app.css?v=obsidian-2" />
     <link rel="stylesheet" href="journey.css?v=2" />
+    <style>
+      .dual-boot-art {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: center;
+        gap: 0.75rem;
+        aspect-ratio: 16 / 9;
+        padding: 1.25rem;
+        background: radial-gradient(ellipse at 75% 15%, #304651, #151c24 70%);
+      }
+
+      .dual-boot-art span {
+        padding: 0.75rem 0.35rem;
+        border: 1px solid #829eab;
+        border-radius: 5px;
+        background: #16232b;
+        color: var(--text);
+        text-align: center;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .dual-boot-art small {
+        display: block;
+        margin-top: 0.25rem;
+        color: #b6cbd4;
+        font: 0.7rem ui-monospace, Consolas, monospace;
+      }
+    </style>
   </head>
 
   <body>
@@ -181,14 +210,18 @@
               </a>
             </div>
           </article>
+          <article class="project-card">
+            <div class="dual-boot-art" aria-hidden="true">
+              <span>Windows<small>NVMe SSD</small></span>
+              <span>Bazzite<small>NVMe SSD</small></span>
+            </div>
+            <div class="project-card-content">
+              <h3>Windows and Bazzite Dual-Boot Workstation</h3>
+              <p>Configured Windows and Bazzite Linux on separate NVMe SSDs in a single workstation.</p>
+              <a href="portfolio/dual-boot-workstation/dual-boot-workstation.html">View the dual-boot project</a>
+            </div>
+          </article>
         </div>
-        <article class="project-card">
-          <div class="project-card-content">
-            <h3>Windows and Bazzite Dual-Boot Workstation</h3>
-            <p>Configured Windows and Bazzite Linux on separate NVMe SSDs in a single workstation.</p>
-            <a href="portfolio/dual-boot-workstation/dual-boot-workstation.html">View the dual-boot project</a>
-          </div>
-        </article>
 
         <aside class="project-in-development" aria-labelledby="ada-title">
           <p class="eyebrow">In development</p>
