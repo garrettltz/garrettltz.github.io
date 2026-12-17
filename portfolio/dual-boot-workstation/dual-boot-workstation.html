@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Garrett Lantz’s Windows and Bazzite dual-boot workstation, with each operating system installed on a separate NVMe SSD." />
+    <meta name="description" content="Garrett Lantz’s Windows and Bazzite dual-boot workstation, with Windows 11 on a 1 TB NVMe SSD and Bazzite on a separate 2 TB NVMe SSD." />
     <title>Windows and Bazzite Dual-Boot Workstation | Garrett Lantz</title>
     <link rel="stylesheet" href="../../app.css?v=obsidian-2" />
   </head>
@@ -24,18 +24,20 @@
         <div class="project-page-container">
           <p class="eyebrow">Independent systems administration project</p>
           <h1>Windows and Bazzite Dual-Boot Workstation</h1>
-          <p class="project-intro">I configured a dual-boot workstation with Windows on one NVMe SSD and Bazzite Linux on a separate NVMe SSD.</p>
+          <p class="project-intro">I installed Windows 11 and Bazzite Linux on separate NVMe SSDs in my desktop. I use Windows for gaming and Windows applications, and Bazzite as my Linux desktop for hands-on systems administration.</p>
         </div>
       </section>
       <section class="section">
         <div class="project-page-container project-section">
-          <h2>Storage layout</h2>
+          <h2>Drive layout</h2>
           <ul>
-            <li><strong>Windows NVMe SSD</strong> holds the Windows installation and the applications I use there.</li>
-            <li><strong>Bazzite NVMe SSD</strong> holds the Linux installation and provides a dedicated environment for hands-on systems administration practice.</li>
+            <li><strong>1 TB NVMe SSD — Windows 11.</strong> Holds the Windows installation, games, and Windows applications.</li>
+            <li><strong>2 TB NVMe SSD — Bazzite Linux.</strong> Holds the Bazzite installation and gives me space for Linux tools and lab work.</li>
           </ul>
-          <h2>Why I built it</h2>
-          <p>I wanted to switch between Windows applications and a dedicated Linux environment on the same workstation. I gave each operating system its own physical drive.</p>
+          <h2>Why I used separate drives</h2>
+          <p>I wanted to keep using my Windows applications while getting regular practice with Linux on the same hardware. Installing each OS on its own SSD gave me a straightforward way to identify which physical drive holds each installation.</p>
+          <h2>How I use Bazzite</h2>
+          <p>One practical task was getting a network printer to work. I checked the CUPS print service and Avahi discovery, confirmed that other devices appeared on the network, and ultimately verified the setup by printing a page from Bazzite.</p>
           <div class="hero-buttons">
             <a class="button secondary-button" href="../../index.html#projects">Back to projects</a>
           </div>
