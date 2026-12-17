@@ -29,6 +29,25 @@
         margin: 0.7rem 0 0;
         text-align: left;
       }
+      .wrapped-player {
+        margin: 1.5rem 0 2rem;
+      }
+      .wrapped-player img {
+        display: block;
+        width: min(100%, 27rem);
+        height: auto;
+        margin: 0 auto;
+      }
+      .wrapped-player-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .wrapped-player p {
+        text-align: center;
+      }
     </style>
   </head>
   <body>
@@ -60,6 +79,15 @@
             <img class="project-image" src="assets/2026-wrapped-handshake-cover.webp" alt="2026 Wrapped cover with cream lettering on a navy landscape" width="1500" height="1000" />
           </figure>
           <h2>Seven chapters</h2>
+          <div class="wrapped-player" id="wrapped-player" hidden>
+            <img width="1080" height="1350" alt="" />
+            <div class="wrapped-player-controls">
+              <button class="button secondary-button" type="button" id="wrapped-prev">Previous</button>
+              <button class="button primary-button" type="button" id="wrapped-play">Play slideshow</button>
+              <button class="button secondary-button" type="button" id="wrapped-next">Next</button>
+            </div>
+            <p id="wrapped-position" aria-live="polite"></p>
+          </div>
           <div class="wrapped-gallery">
             <figure>
               <a href="assets/01-2026-wrapped.webp">
@@ -114,5 +142,53 @@
       </section>
     </main>
     <footer class="footer"><p>© 2026 Garrett Lantz</p></footer>
+    <script>
+      const slides = [...document.querySelectorAll(".wrapped-gallery figure")];
+      const player = document.querySelector("#wrapped-player");
+      const image = player.querySelector("img");
+      const status = document.querySelector("#wrapped-position");
+      const play = document.querySelector("#wrapped-play");
+      let index = 0;
+      let timer = null;
+
+      function showSlide(offset) {
+        index = (index + offset + slides.length) % slides.length;
+        const slide = slides[index];
+        const source = slide.querySelector("img");
+        image.src = source.src;
+        image.alt = slide.querySelector("figcaption").textContent.trim();
+        status.textContent = `${index + 1} of ${slides.length} · ${slide.querySelector("strong").textContent}`;
+      }
+
+      function pause() {
+        clearInterval(timer);
+        timer = null;
+        play.textContent = "Play slideshow";
+        status.setAttribute("aria-live", "polite");
+      }
+
+      document.querySelector("#wrapped-prev").addEventListener("click", () => {
+        pause();
+        showSlide(-1);
+      });
+      document.querySelector("#wrapped-next").addEventListener("click", () => {
+        pause();
+        showSlide(1);
+      });
+      play.addEventListener("click", () => {
+        if (timer !== null) {
+          pause();
+          return;
+        }
+        play.textContent = "Pause slideshow";
+        status.setAttribute("aria-live", "off");
+        timer = setInterval(() => showSlide(1), 6000);
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pause();
+      });
+      showSlide(0);
+      player.hidden = false;
+    </script>
   </body>
 </html>
